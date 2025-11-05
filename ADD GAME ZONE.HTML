@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GameZone - Scoreboard</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: linear-gradient(135deg, #ff512f, #dd2476, #1e3c72, #2a5298);
+      background-size: 400% 400%;
+      animation: moveBg 8s ease infinite;
+      overflow: hidden;
+    }
+
+    @keyframes moveBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 32px;
+      text-shadow: 0 0 10px black;
+    }
+
+    input {
+      padding: 8px;
+      margin: 5px;
+      border-radius: 5px;
+      border: none;
+      font-size: 15px;
+    }
+
+    button {
+      background-color: yellow;
+      color: black;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: orange;
+    }
+
+    #board {
+      background-color: rgba(0, 0, 0, 0.4);
+      margin: 20px auto;
+      width: 300px;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: left;
+      box-shadow: 0 0 15px rgba(255,255,255,0.3);
+    }
+
+    p {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 6px;
+      margin: 5px;
+      border-radius: 5px;
+    }
+
+    /* Flowers */
+    .flower {
+      position: absolute;
+      font-size: 20px;
+      pointer-events: none;
+      animation: fall linear;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎮 GameZone - Scoreboard</h1>
+
+  <input type="text" id="name" placeholder="Player Name">
+  <input type="number" id="score" placeholder="Score">
+  <button onclick="addScore()">Add</button>
+
+  <h2>🏆 Leaderboard</h2>
+  <div id="board"></div>
+
+  <script>
+    function addScore() {
+      var name = document.getElementById("name").value;
+      var score = document.getElementById("score").value;
+
+      if (name && score) {
+        var board = document.getElementById("board");
+        board.innerHTML += "<p>" + name + " - " + score + "</p>";
+        document.getElementById("name").value = "";
+        document.getElementById("score").value = "";
+
+        createFlower(); // create flower effect
+      } else {
+        alert("Please enter both name and score!");
+      }
+    }
+
+    function createFlower() {
+      var flower = document.createElement("div");
+      flower.className = "flower";
+      flower.innerHTML = "🌸"; // flower emoji
+      flower.style.left = Math.random() * window.innerWidth + "px";
+      flower.style.fontSize = (10 + Math.random() * 20) + "px";
+      flower.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(flower);
+
+      // remove flower after animation
+      setTimeout(() => {
+        document.body.removeChild(flower);
+      }, 6000);
+    }
+  </script>
+
+</body>
+</html>
